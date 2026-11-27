@@ -59,6 +59,8 @@ VGPU_DRIVER_FILE_RE = re.compile(
     r"NVIDIA-Linux-x86_64-(\d{3}\.\d{2,3}(?:\.\d{2,3})?-grid-gcp).run"
 )
 
+BROKEN_VERSIONS = {'570.181'}
+
 
 def get_available_base_driver_versions() -> set[str]:
     """
@@ -122,7 +124,7 @@ def find_new_versions() -> set[str]:
     new_versions = get_available_base_driver_versions()
     new_versions.update(get_available_rtx_and_vgpu_driver_versions())
     stored_versions = get_stored_driver_versions()
-    return new_versions - stored_versions
+    return new_versions - stored_versions - BROKEN_VERSIONS
 
 
 def download_basic_version(
